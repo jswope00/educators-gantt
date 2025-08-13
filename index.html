@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educators Working Group Roadmap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 id="pageTitle">Open edX® Educators Working Group Roadmap</h1>
+      <p>This roadmap is a selection of projects from the official Open edX® roadmap that are relevant to educators and course developers using Open edX®. </p>
+    </div>
+
+          <div class="content">
+        <!-- Loading indicator -->
+        <div id="loadingIndicator" class="loading-indicator">
+          <div class="loading-spinner"></div>
+          <p>Loading roadmap data...</p>
+        </div>
+
+        <!-- Gantt -->
+      <div class="gantt-section hidden" id="ganttSection">
+        <h2 class="section-title">Project Timeline</h2>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color completed"></div>
+            <span>Completed</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color in-progress"></div>
+            <span>In Progress</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color planned"></div>
+            <span>Planned</span>
+          </div>
+        </div>
+
+          <div class="timeline-controls">
+            <strong>Timeline Range:</strong>
+            <div id="rangeSlider" class="range-slider" aria-label="Timeline Range">
+              <div class="range-track"></div>
+              <div id="rangeFill" class="range-fill"></div>
+              <div id="handleStart" class="range-handle" role="slider" aria-label="Start"></div>
+              <div id="handleEnd" class="range-handle" role="slider" aria-label="End"></div>
+            </div>
+            <span id="rangeLabel"></span>
+          </div>
+
+        <div class="gantt-container">
+          <div class="gantt-header">
+            <div class="gantt-header-cell">Projects</div>
+            <div class="gantt-header-cell">
+              <div class="timeline-header" id="timelineHeader"></div>
+            </div>
+          </div>
+          <div id="ganttBody">          </div>
+        </div>
+      </div>
+
+      <!-- Project Details & Updates -->
+      <div class="details-updates-section">
+        <h2 class="section-title hidden" id="projectTitle">Project Details</h2>
+        <div class="project-info hidden" id="projectDetails">
+          <div class="info-item">
+            <span class="info-label">Project Start</span>
+            <span class="info-value" id="startDate"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Expected Completion</span>
+            <span class="info-value" id="endDate"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Project Owners</span>
+            <div class="owners" id="projectOwners"></div>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Progress</span>
+            <span class="info-value" id="overallProgress"></span>
+          </div>
+        </div>
+
+        <div class="updates-section">
+          <h2 class="section-title" id="updatesTitle">Recent Updates</h2>
+          <div id="projectUpdates"></div>
+        </div>
+              </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>This roadmap can be edited by working group administrators <a href="https://docs.google.com/spreadsheets/d/1mY1m5-V92nfH93RqIDVjz73dqILNOTucrJXhCfmDBns/edit?gid=0#gid=0" target="_blank">here</a>.</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+  </html>
