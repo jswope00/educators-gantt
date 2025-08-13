@@ -1,5 +1,8 @@
 # Open edX® Educators Working Group Roadmap
 
+![Demo Screenshot](thumbnail.png)
+
+
 A lightweight, client-side web app that visualizes selected items from the Open edX® roadmap as an interactive Gantt-style timeline. It fetches project and update data from a JSON endpoint (a Google Apps Script) and renders an accessible, responsive view for educators and course developers.
 
 ## Features
