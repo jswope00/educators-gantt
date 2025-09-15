@@ -8,6 +8,7 @@ let updates = [];
 let selectedProject = null;
 let totalRange = [0, 0];
 let filteredRange = [0, 0];
+let showCompletedProjects = false;
 
 // Helpers
 const MONTH_FORMAT = { year: 'numeric', month: 'short' };
@@ -164,6 +165,9 @@ function buildDashboard() {
 
   // Setup range controls
   setupRangeControls();
+  
+  // Setup completed projects toggle
+  setupCompletedToggle();
 }
 
 function buildTimelineHeader(start, end) {
@@ -192,6 +196,10 @@ function getStatus(phase, pct) {
   return 'planned';
 }
 
+function isProjectCompleted(project) {
+  return project.phase === 'Complete' || Number(project['%Complete']) >= 1;
+}
+
 function calcClippedPosition(taskStart, taskEnd, overallStart, overallEnd) {
   // Clip task to the visible window first
   const visibleStart = Math.max(taskStart, overallStart);
@@ -211,7 +219,12 @@ function buildGanttRows(overallStart, overallEnd) {
   const body = document.getElementById('ganttBody');
   body.innerHTML = '';
 
-  projects.forEach(p => {
+  // Filter projects based on completed toggle
+  const filteredProjects = showCompletedProjects 
+    ? projects 
+    : projects.filter(p => !isProjectCompleted(p));
+
+  filteredProjects.forEach(p => {
     const row = document.createElement('div');
     row.className = 'gantt-row';
 
@@ -468,4 +481,18 @@ function setupRangeControls() {
   // Ensure header density correct on first layout
   const [s0, e0] = filteredRange;
   buildTimelineHeader(new Date(s0), new Date(e0));
+}
+
+function setupCompletedToggle() {
+  const toggle = document.getElementById('showCompletedToggle');
+  if (!toggle) return;
+  
+  toggle.addEventListener('change', (event) => {
+    showCompletedProjects = event.target.checked;
+    
+    // Rebuild the Gantt chart with new filter
+    const [s, e] = filteredRange;
+    buildGanttRows(new Date(s), new Date(e));
+    syncTimelineWidths();
+  });
 }

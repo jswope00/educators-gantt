@@ -25,17 +25,26 @@
         <h2 class="section-title">Project Timeline</h2>
 
         <div class="legend">
-          <div class="legend-item">
-            <div class="legend-color completed"></div>
-            <span>Completed</span>
+          <div class="legend-items">
+            <div class="legend-item">
+              <div class="legend-color completed"></div>
+              <span>Completed</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color in-progress"></div>
+              <span>In Progress</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color planned"></div>
+              <span>Planned</span>
+            </div>
           </div>
-          <div class="legend-item">
-            <div class="legend-color in-progress"></div>
-            <span>In Progress</span>
-          </div>
-          <div class="legend-item">
-            <div class="legend-color planned"></div>
-            <span>Planned</span>
+          <div class="project-filters">
+            <label class="filter-toggle">
+              <span class="toggle-label">Show Completed Projects</span>
+              <input type="checkbox" id="showCompletedToggle" />
+              <span class="toggle-slider"></span>
+            </label>
           </div>
         </div>
 
