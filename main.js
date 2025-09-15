@@ -314,11 +314,12 @@ function buildUpdates(projectName = null) {
     titleElement.textContent = `Recent Updates - ${projectName}`;
   } else {
     // Show most recent 5 updates, unfiltered
-    filteredUpdates = updates.slice(0, 5);
+    // Sort by date first (most recent first), then take first 5
+    filteredUpdates = updates.sort((a,b)=> new Date(b.date)-new Date(a.date)).slice(0, 5);
     titleElement.textContent = 'Recent Updates';
   }
   
-  const sorted = filteredUpdates.sort((a,b)=> new Date(b.date)-new Date(a.date));
+  const sorted = filteredUpdates;
   sorted.forEach(u => {
     const div = document.createElement('div');
     div.className = 'update-item';
